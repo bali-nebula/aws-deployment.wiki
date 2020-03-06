@@ -1,0 +1,1 @@
+*Copyright © 2009 - 2020  Crater Dog Technologies™. All rights reserved.*
