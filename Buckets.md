@@ -1,4 +1,4 @@
-![Logo](docs/images/CraterDogLogo.png)
+![Logo](docs/images/CraterDogLogo.png|width=50%,height=50%)
 
 ### Creating the S3 Buckets Stack
 The following shows how to create all of the S3 buckets that are needed in the AWS environment:
