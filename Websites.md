@@ -32,7 +32,7 @@ Creating the cloud formation stack...
 Done.
 ```
 
-### Pushing Content to Websites
+### Pushing Content to the Crater Dog Technologies™ Websites
 Now use the _AWS Console_ to copy the ID for the newly created _CloudFront_ distribution.  Pass that ID into
 the script that pushes out the content as follows:
 ```
