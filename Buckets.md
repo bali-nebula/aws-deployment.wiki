@@ -1,5 +1,10 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+_**WARNING**_
+_The CloudFormation templates and scripts defined in this project are specific to the Crater Dog Technologies™
+implementation of the Bali Nebula™. **They are posted for documentation purposes only.**  They require the AWS
+access permissions assigned to Crater Dog Technologies™ and will not work for other AWS accounts._
+
 ### Creating the S3 Buckets Stack
 The following shows how to create all of the S3 buckets that are needed in the AWS environment:
 ```
