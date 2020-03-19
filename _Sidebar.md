@@ -1,5 +1,5 @@
  * [Project Overview](Home)
- * [S3 Buckets](Buckets)
+ * [Buckets](Buckets)
  * [Websites](Websites)
  * [Nebula](Nebula)
  * [Release Notes](Release-Notes)
