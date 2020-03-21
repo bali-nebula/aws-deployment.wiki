@@ -28,7 +28,7 @@ The major packages that make up the platform are integrated using the following 
 Client applications and services use the [Bali Nebula API™](https://github.com/craterdog-bali/js-bali-nebula-api/wiki)
 package to interact with the Bali Nebula™ residing in the cloud.  The API wraps a local instance of the
 [Bali Digital Notary™](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) which uses a local
-_hardware security module_ (HSM) that manages the private notary key in tamper-proof hardware.  Each request
+_hardware security module_ ([HSM](https://github.com/craterdog-bali/js-bali-hsm-proxy/wiki)) that manages the private notary key in tamper-proof hardware.  Each request
 from the local application or service to the Bali Nebula™ is digitally notarized using the local
 [Bali Digital Notary™](https://github.com/craterdog-bali/js-bali-digital-notary/wiki).  The request is then
 sent to an AWS Lambda function that implements the [Bali Nebula Service™](https://github.com/craterdog-bali/js-bali-nebula-service/wiki)
