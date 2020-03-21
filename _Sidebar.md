@@ -1,5 +1,4 @@
- * [Project Overview](Home)
+ * [Overview](Home)
  * [Buckets](Buckets)
  * [Websites](Websites)
  * [Nebula](Nebula)
- * [Release Notes](Release-Notes)
