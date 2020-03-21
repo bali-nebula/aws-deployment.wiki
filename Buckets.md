@@ -5,7 +5,7 @@ _The CloudFormation templates and scripts defined in this project are specific t
 implementation of the Bali Nebula™. **They are posted for documentation purposes only.**  They require the AWS
 access permissions assigned to Crater Dog Technologies™ and will not work for other AWS accounts._
 
-### Creating the S3 Buckets Stack
+### Creating the S3 Buckets
 The following shows how to create all of the S3 buckets that are needed in the AWS environment:
 ```
 $ cd aws-bali-nebula
@@ -45,30 +45,16 @@ following S3 buckets should exist once the stack has been successfully created:
  * **bali-nebula-documents-us-east-1** - contains the committed documents for the Bali Nebula™
  * **bali-nebula-messages-us-east-1** - contains all messages being processed by the Bali Nebula™
 
-### Emptying S3 Buckets
-During testing, it is sometimes useful to be able to empty one or more buckets. Keep in mind, however, that
-the Bali Nebula™ buckets are the source of record for all notarized documents, so emptying them once the
-production environment is active would be a very bad idea. Nevertheless, to empty all of the Bali Nebula™
-buckets, run the following script:
-```
-$ cd aws-bali-nebula
-$ ./scripts/empty-buckets
-
-Emptying the names bucket...
-Emptying the drafts bucket...
-Emptying the documents bucket...
-Emptying the messages bucket...
-
-```
-
-Or, to empty a specific bucket, you should run the following script:
+### Emptying an S3 Bucket
+During testing, it is sometimes useful to be able to remove all objects from a bucket. Keep in mind, however,
+that the buckets tend to contain important documents and once removed they are gone forever.  Nevertheless,
+to empty one of the Bali Nebula™ buckets, run the following script:
 ```
 $ cd aws-bali-nebula
 $ ./scripts/empty-bucket <bucket-name>
-
 ```
 
-### Updating the S3 Buckets Stack
+### Updating the S3 Buckets Configuration
 If configuration changes are needed for the current buckets, or if additional buckets need to be created, the
 `templates/s3-buckets.json` template can be modified and then the `scripts/update-buckets` script can be run as
 follows:
@@ -98,7 +84,7 @@ $ ./scripts/delete-bucket <bucket-name>
 
 ```
 
-### Deleting the S3 Buckets Stack
+### Deleting the S3 Buckets
 If you need to start over from scratch, you will need to delete the CloudFormation stack that was used to
 construct the S3 Buckets. _Note, the buckets stack should only be deleted after all other stacks have been
 deleted._ Unfortunately, the buckets stack cannot be deleted unless the buckets themselves are empty or gone.

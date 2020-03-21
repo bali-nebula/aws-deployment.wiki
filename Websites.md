@@ -8,9 +8,9 @@ access permissions assigned to Crater Dog Technologies™ and will not work for 
 ### Prerequisites
 The following AWS resources must already exist prior to setting up the websites:
  1. The top-level domains must already exist and be managed by _AWS Route 53_.
+ 1. A public hosted zone for each domain must exist in _AWS Route 53_.
  1. Certificates for each domain must exist in the _AWS Certificate Manager_ (you will need to add the ARN for
     the certificate for each domain to the `templates/craterdog-websites.json` _CloudFormation_ template).
- 1. A public hosted zone for each domain must exist in _AWS Route 53_.
  1. The `craterdog-buckets-us-east-1` stack must exist in _AWS CloudFormation_.
 
 ### Creating the Crater Dog Technologies™ Websites
