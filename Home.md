@@ -20,6 +20,8 @@ The platform consists of the following layered packages:
  * [Virtual Machine](https://github.com/craterdog-bali/js-bali-virtual-machine/wiki) - a NodeJs based virtual
    machine that handles messages that are sent to notarized documents that are instances of types that have
    been compiled using the [Bali Type Compiler™](https://github.com/craterdog-bali/js-bali-type-compiler/wiki)
+ * [Nebula Services]() - AWS Lambda based services that implement the Bali Nebula™ including account management,
+   the document management, and message and event processing
 
 ### Architecture
 The major packages that make up the platform are integrated using the following high-level architecture.
