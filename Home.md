@@ -17,9 +17,9 @@ The platform consists of the following layered packages:
  * [Type Compiler](https://github.com/craterdog-bali/js-bali-type-compiler/wiki) - a NodeJs based library that
    compiles notarized type documents containing Bali procedures into bytecode that can run on the
    [Bali Virtual Machine™](https://github.com/craterdog-bali/js-bali-virtual-machine/wiki)
- * [Virtual Machine](https://github.com/craterdog-bali/js-bali-virtual-machine/wiki) - a NodeJs based service
-   that runs in the cloud and handles messages that are sent to notarized documents residing in the
-   [Bali Document Repository™](https://github.com/craterdog-bali/js-bali-document-repository/wiki)
+ * [Virtual Machine](https://github.com/craterdog-bali/js-bali-virtual-machine/wiki) - a NodeJs based virtual
+   machine that handles messages that are sent to notarized documents that are instances of types that have
+   been compiled using the [Bali Type Compiler™](https://github.com/craterdog-bali/js-bali-type-compiler/wiki)
 
 ### Architecture
 The major packages that make up the platform are integrated using the following high-level architecture.
