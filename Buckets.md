@@ -41,8 +41,8 @@ following S3 buckets should exist once the stack has been successfully created:
  * **craterdog-logs-us-east-1** - where all AWS and service logs are stored
  * **craterdog-websites-us-east-1** - contains the content for the websites
  * **bali-nebula-names-us-east-1** - contains the named citations for the Bali Nebula™
- * **bali-nebula-drafts-us-east-1** - contains the draft documents for the Bali Nebula™
- * **bali-nebula-documents-us-east-1** - contains the committed documents for the Bali Nebula™
+ * **bali-nebula-documents-us-east-1** - contains the documents for the Bali Nebula™
+ * **bali-nebula-contracts-us-east-1** - contains the signed contracts for the Bali Nebula™
  * **bali-nebula-messages-us-east-1** - contains all messages being processed by the Bali Nebula™
 
 ### Emptying an S3 Bucket
@@ -94,8 +94,8 @@ Deleting the environment bucket..."
 Deleting the logs bucket..."
 Deleting the websites bucket..."
 Deleting the names bucket..."
-Deleting the drafts bucket..."
 Deleting the documents bucket..."
+Deleting the contracts bucket..."
 Deleting the messages bucket..."
 Deleting the cloud formation stacks..."
 {
