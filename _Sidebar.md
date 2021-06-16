@@ -1,4 +1,7 @@
  * [Overview](Home)
- * [Buckets](Buckets)
- * [Websites](Websites)
- * [Nebula](Nebula)
+  * [Vision](Vision)
+  * [Use Cases](UseCases)
+ * AWS
+  * [Buckets](Buckets)
+  * [Websites](Websites)
+  * [Nebula](Nebula)
