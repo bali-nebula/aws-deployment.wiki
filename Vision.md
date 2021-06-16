@@ -1,61 +1,49 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
-### Current Challenges
-As the information age continues to expand exponentially we fall further and further behind in our efforts
-keep up with the latest technologies, security and privacy threats.  There are several reasons for this.
- 1. Most companies still run their applications on laptops and servers which are running older versions of
- not very secure operating systems.
- 1. Even with the latest version of any operating system, a company must allocate resources to keep up with
- the patching required to even attempt to keep out the sophisticated hackers located around the world.
- 1. The technologies involved are really only understood by a small percent of the population that use them.
- 1. Identity theft is rampant because we rely on keeping information about us secret so that we can use it to
- prove who we are.  But the Internet makes keeping this information secret impossible.
- 1. The financial industry is losing its battle against fraud and yet it resists the newer technologies
- that can virtually eliminate fraud (no not a global blockchain!).  Instead, they pass on the costs of fraud
- to the consumers.
+### We hold these truths to be self-evident
+ 1. Today's technology is really only understood by a small percentage of the population that uses it.
+ 1. Most institutions run critical applications on laptops and servers that are running operating systems with dubious security.
+ 1. It is infeasible to keep up with the software patching required to keep out the well funded hackers located around the world.
+ 1. Identity theft is rampant because the personal information that we use to identify ourselves cannot be kept private in the Internet age.
+ 1. Our financial industry is fraught with fraud, the cost of which is passed on directly to us.
 
-### Thinking Outside the Box
-These challenges can each be solved in a sensible way, but it requires taking a very different view of the
-problem.
- 1. We eliminate laptop computers and servers all together, and instead use only our browser running on a
- Chromebook, or a simple mobile application to access application functionality (not applications) that are
- located in the cloud.
- 1. With no laptop computers or servers there is no operating system or applications to patch.
- 1. Most people already know how to use a browser, so they won't need to learn a bunch of other applications
- and technologies.
- 1. Replace login passwords and trying to keep personal information private with an electronic notary key
- that resides in your ring or in a fob on your key ring.  The notary key can be used to automatically notarize
- any electronic document in a way that could only have been notarized by you.
- 1. The ability to digitally notarize any document means that all business transactions can take place in a
- fraud-proof way.  Once a financial transaction has been digitally notarized by both parties and published
- in the cloud, neither party can claim that the transaction didn't happen.
+### Thinking outside the box
+ 1. Simplify the model to include only a _few_ familiar concepts.
+ 1. Eliminate laptop computers and servers altogether.
+ 1. Patch _nothing_.
+ 1. Have each person wear an electronic device that can be used to _digitally notarize_ any document in a _unforgeable_ way.
+ 1. Digitally notarize each business transaction between two parties such that neither party can later attempt to refute it.
 
 ### The Rosetta Stone
 The bottom line is that we need to humanize our digital lives in a way that does not require a PhD in AI and
-Computer Engineering to do our every day tasks.  Upleveling the metaphor to use digitally notarized documents
-that reside in a document repository in the cloud keeps things simple and provides a powerful base on which
-to create very sophisticated fraud-free financial markets.
+Computer Engineering to do our every day tasks.
 
-Human Concept | Computer OS | Geek Speak
+Human Concept | Operating System | Geek Speak
 --------------|-------------|-----------
-client | user | security principal
+trusted client | login account | security principal
 document | file | inode
 document citation | file link | Merkle (hash) pointer
 document repository | filesystem | database
+controlled access | file permissions | role based access control (RBAC)
 notary seal | digital signature | secure hash
-notarized contract | signed file | DSA
+notarized document | digitally signed file | public key cryptography
 notary key | private key | large prime number
 notary certificate | public certificate | large composite prime
 
 ### Account Management
+Each trusted client maintains a Bali Nebula™ account using the notary key stored in an electronic device that they wear.  The account requires monetary tokens which can be purchased from a digital banker.  The tokens are used to pay for processing time in the Bali Nebula™ and can be transferred to other trusted clients as payment for products and services.
 ![Account Management](docs/images/Account%20Management.png)
 
 ### Document Management
+All information is stored as _notarized documents_ in a document repository residing in the Bali Nebula™.  The _notary seal_ on a document is validated using the corresponding _notary certificate_ also residing as a notarized document in the repository.  Once stored in the repository a notarized document cannot be modified or deleted.  Instead, new _versions_ of documents are created and notarized.
 ![Document Management](docs/images/Document%20Management.png)
 
 ### Message Management
+Notarized documents can be passed around as trusted messages in a way that assures the receiver of a message that it really came from the sender and has not been modified after it was sent.  Or a notarized document may be published as an event of potential interest to multiple trusted clients or other processes controlled by the Bali Nebula™.  In either case, the notarized documents are placed into queues where they can be retrieved and processed accordingly.
 ![Message Management](docs/images/Message%20Management.png)
 
 ### Process Management
+The sender and receiver of a message or event can be a trusted client or a notarized document residing in the Bali Nebula™.  In either case, the arrival of a message or event in a queue triggers a process running in the Bali Nebula™ to handle it.
 ![Process Management](docs/images/Process%20Management.png)
 
+For a detailed description of each of the use cases shown in the above diagrams click [here](UseCases).
