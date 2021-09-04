@@ -4,7 +4,7 @@
 You have arrived at version 2 of the _Bali Nebula™_ project. This project puts in place a secure, robust
 cloud-based operating system that creates a platform for next generation applications and services.
 
-![Pyramid](docs/images/BaliPyramid.png)
+![Pyramid](docs/images/Pyramid.png)
 
 The platform consists of the following layered packages:
  * [Component Framework](https://github.com/craterdog-bali/js-bali-component-framework/wiki) - a NodeJs based
