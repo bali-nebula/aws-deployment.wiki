@@ -3,8 +3,6 @@
 ### Welcome
 You have arrived at version 2 of the _Bali Nebula™_ project. This project puts in place a secure, robust
 cloud-based operating system that creates a platform for next generation applications and services.
-
-### Architecture
 The major packages that make up the platform are integrated using the following high-level architecture.
 
 ![Architecture](docs/images/BaliArchitecture.png)
