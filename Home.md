@@ -6,6 +6,7 @@ cloud-based operating system that creates a platform for next generation applica
 The major packages that make up the platform are integrated using the following high-level architecture.
 
 ![Architecture](docs/images/BaliArchitecture.png)
+
 Client applications and services use the [Bali Nebula API™](https://github.com/craterdog-bali/js-bali-nebula-api/wiki)
 package to interact with the Bali Nebula™ residing in the cloud.  The API wraps a local instance of the
 [Bali Digital Notary™](https://github.com/craterdog-bali/js-bali-digital-notary/wiki) which uses a local
