@@ -32,18 +32,22 @@ notary certificate | public certificate | large composite prime
 
 ### Account Management
 Each trusted client maintains a Bali Nebula™ account using the notary key stored in an electronic device that they wear.  The account requires monetary tokens which can be purchased from a digital banker.  The tokens are used to pay for processing time in the Bali Nebula™ and can be transferred to other trusted clients as payment for products and services.
+
 ![Account Management](docs/images/Account%20Management.png)
 
 ### Document Management
 All information is stored as _notarized documents_ in a document repository residing in the Bali Nebula™.  The _notary seal_ on a document is validated using the corresponding _notary certificate_ also residing as a notarized document in the repository.  Once stored in the repository a notarized document cannot be modified or deleted.  Instead, new _versions_ of documents are created and notarized.
+
 ![Document Management](docs/images/Document%20Management.png)
 
 ### Message Management
 Notarized documents can be passed around as trusted messages in a way that assures the receiver of a message that it really came from the sender and has not been modified after it was sent.  Or a notarized document may be published as an event of potential interest to multiple trusted clients or other processes controlled by the Bali Nebula™.  In either case, the notarized documents are placed into queues where they can be retrieved and processed accordingly.
+
 ![Message Management](docs/images/Message%20Management.png)
 
 ### Process Management
 The sender and receiver of a message or event can be a trusted client or a notarized document residing in the Bali Nebula™.  In either case, the arrival of a message or event in a queue triggers a process running in the Bali Nebula™ to handle it.
+
 ![Process Management](docs/images/Process%20Management.png)
 
 For a detailed description of each of the use cases shown in the above diagrams click [here](UseCases).
