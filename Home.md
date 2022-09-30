@@ -11,7 +11,7 @@ creates a platform for next generation applications and services. The major
 packages that make up the platform are integrated using the following high-level
 architecture.
 
-![Architecture](docs/images/NebulaArchitecture.jpg)
+![Architecture](docs/images/Architecture.jpg)
 
 Client applications and services use the
 [Bali Nebula Service APIs](https://github.com/craterdog-bali/go-bali-nebula-services/wiki)
