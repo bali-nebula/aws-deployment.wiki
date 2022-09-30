@@ -52,7 +52,7 @@ tokens which can be purchased from a digital banker.  The tokens are used to
 pay for processing time in the Bali Nebula™ and can be transferred to other
 trusted people as payment for products and services.
 
-![Account Management](docs/images/AccountManagement.png)
+![Account Management](docs/images/AccountManagement.jpg)
 
 ### Document Management
 All information is stored as _notarized documents_ in a document repository
@@ -62,7 +62,7 @@ document in the repository.  Once stored in the repository a notarized document
 cannot be modified or deleted.  Instead, new _versions_ of documents are created
 and notarized.
 
-![Document Management](docs/images/DocumentManagement.png)
+![Document Management](docs/images/DocumentManagement.jpg)
 
 ### Message Management
 Notarized documents can be passed around as trusted messages in a way that
@@ -72,7 +72,7 @@ as an event of potential interest to multiple trusted people or other processes
 controlled by the Bali Nebula™.  In either case, the notarized documents are
 placed into bags where they can be retrieved and processed accordingly.
 
-![Message Management](docs/images/MessageManagement.png)
+![Message Management](docs/images/MessageManagement.jpg)
 
 ### Process Management
 The sender and receiver of a message or event can be a trusted person or a
@@ -80,7 +80,7 @@ notarized document residing in the Bali Nebula™.  In either case, the arrival 
 a message or event in a bag triggers a process running in the Bali Nebula™ to
 handle it.
 
-![Process Management](docs/images/ProcessManagement.png)
+![Process Management](docs/images/ProcessManagement.jpg)
 
 For a detailed description of each of the use cases shown in the above diagrams
 click [here](UseCases).
