@@ -1,12 +1,20 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### _\* \* \* NOTICE \* \* \*_
+_This project is still under development and is for reference purposes only. If
+you are interested in this project or have suggestions on how to improve it feel
+free to contact us at [craterdog@gmail.com](mailto:craterdog@gmail.com)._
+
 _**WARNING**_
-_The CloudFormation templates and scripts defined in this project are specific to the Crater Dog Technologies™
-implementation of the Bali Nebula™. **They are posted for documentation purposes only.**  They require the AWS
-access permissions assigned to Crater Dog Technologies™ and will not work for other AWS accounts._
+_The CloudFormation templates and scripts defined in this project are specific
+to the Crater Dog Technologies™ implementation of the Bali Nebula™. **They are
+posted for documentation purposes only.**  They require the AWS access
+permissions assigned to Crater Dog Technologies™ and will not work for other AWS
+accounts._
 
 ### Creating the S3 Buckets
-The following shows how to create all of the S3 buckets that are needed in the AWS environment:
+The following shows how to create all of the S3 buckets that are needed in the
+AWS environment:
 ```
 $ cd aws-bali-nebula
 $ ./scripts/create-buckets
@@ -31,12 +39,15 @@ Creating the cloudformation stack...
 Done.
 ```
 
-The first bucket `craterdog-aws-us-east-1` is created explicitly by the script to _boot strap_ the process.  It
-is used to hold the latest CloudFormation templates and Lambda packages for subsequent CloudFormation stacks.
-The rest of the buckets are then created by the `templates/s3-buckets.json` CloudFormation template.
+The first bucket `craterdog-aws-us-east-1` is created explicitly by the script
+to _boot strap_ the process.  It is used to hold the latest CloudFormation
+templates and Lambda packages for subsequent CloudFormation stacks.  The rest of
+the buckets are then created by the `templates/s3-buckets.json` CloudFormation
+template.
 
-Use the AWS console to watch the progress of the stack creation and its associated S3 buckets.  The
-following S3 buckets should exist once the stack has been successfully created:
+Use the AWS console to watch the progress of the stack creation and its
+associated S3 buckets.  The following S3 buckets should exist once the stack has
+been successfully created:
  * **craterdog-aws-us-east-1** - holds all CloudFormation templates and Lambda packages
  * **craterdog-logs-us-east-1** - where all AWS and service logs are stored
  * **craterdog-websites-us-east-1** - contains the content for the websites
@@ -46,18 +57,19 @@ following S3 buckets should exist once the stack has been successfully created:
  * **bali-nebula-messages-us-east-1** - contains all messages being processed by the Bali Nebula™
 
 ### Emptying an S3 Bucket
-During testing, it is sometimes useful to be able to remove all objects from a bucket. Keep in mind, however,
-that the buckets tend to contain important documents and once removed they are gone forever.  Nevertheless,
-to empty one of the Bali Nebula™ buckets, run the following script:
+During testing, it is sometimes useful to be able to remove all objects from a
+bucket. Keep in mind, however, that the buckets tend to contain important
+documents and once removed they are gone forever.  Nevertheless, to empty one of
+the Bali Nebula™ buckets, run the following script:
 ```
 $ cd aws-bali-nebula
 $ ./scripts/empty-bucket <bucket-name>
 ```
 
 ### Updating the S3 Buckets Configuration
-If configuration changes are needed for the current buckets, or if additional buckets need to be created, the
-`templates/s3-buckets.json` template can be modified and then the `scripts/update-buckets` script can be run as
-follows:
+If configuration changes are needed for the current buckets, or if additional
+buckets need to be created, the `templates/s3-buckets.json` template can be
+modified and then the `scripts/update-buckets` script can be run as follows:
 ```
 $ cd aws-bali-nebula
 $ ./scripts/update-buckets
@@ -76,8 +88,9 @@ Done.
 ```
 
 ### Deleting Unused S3 Buckets
-If a bucket is no longer needed, removing it from the CloudFormation template won't actually cause it to be
-deleted. You will also need to run the following script:
+If a bucket is no longer needed, removing it from the CloudFormation template
+won't actually cause it to be deleted. You will also need to run the following
+script:
 ```
 $ cd aws-bali-nebula
 $ ./scripts/delete-bucket <bucket-name>
@@ -85,11 +98,15 @@ $ ./scripts/delete-bucket <bucket-name>
 ```
 
 ### Deleting the S3 Buckets
-If you need to start over from scratch, you will need to delete the CloudFormation stack that was used to
-construct the S3 Buckets. _Note, the buckets stack should only be deleted after all other stacks have been
-deleted._ Unfortunately, the buckets stack cannot be deleted unless the buckets themselves are empty or gone.
-Fortunately, we have a script that handles this:
+If you need to start over from scratch, you will need to delete the
+CloudFormation stack that was used to construct the S3 Buckets. _Note, the
+buckets stack should only be deleted after all other stacks have been deleted._
+Unfortunately, the buckets stack cannot be deleted unless the buckets themselves
+are empty or gone.  Fortunately, we have a script that handles this:
 ```
+$ cd aws-bali-nebula
+$ ./scripts/delete-buckets
+
 Deleting the environment bucket..."
 Deleting the logs bucket..."
 Deleting the websites bucket..."

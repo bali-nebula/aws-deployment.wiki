@@ -1,20 +1,29 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### _\* \* \* NOTICE \* \* \*_
+_This project is still under development and is for reference purposes only. If
+you are interested in this project or have suggestions on how to improve it feel
+free to contact us at [craterdog@gmail.com](mailto:craterdog@gmail.com)._
+
 _**WARNING**_
-_The CloudFormation templates and scripts defined in this project are specific to the Crater Dog Technologies™
-implementation of the Bali Nebula™. **They are posted for documentation purposes only.**  They require the AWS
-access permissions assigned to Crater Dog Technologies™ and will not work for other AWS accounts._
+_The CloudFormation templates and scripts defined in this project are specific
+to the Crater Dog Technologies™ implementation of the Bali Nebula™. **They are
+posted for documentation purposes only.**  They require the AWS access
+permissions assigned to Crater Dog Technologies™ and will not work for other
+AWS accounts._
 
 ### Prerequisites
 The following AWS resources must already exist prior to setting up the websites:
  1. The top-level domains must already exist and be managed by _AWS Route 53_.
  1. A public hosted zone for each domain must exist in _AWS Route 53_.
- 1. Certificates for each domain must exist in the _AWS Certificate Manager_ (you will need to add the ARN for
-    the certificate for each domain to the `templates/craterdog-websites.json` _CloudFormation_ template).
+ 1. Certificates for each domain must exist in the _AWS Certificate Manager_
+ (you will need to add the ARN for the certificate for each domain to the
+ `templates/craterdog-websites.json` _CloudFormation_ template).
  1. The `craterdog-buckets-us-east-1` stack must exist in _AWS CloudFormation_.
 
 ### Creating the Crater Dog Technologies™ Websites
-The following shows how to create the websites associated with Crater Dog Technologies™:
+The following shows how to create the websites associated with Crater Dog
+Technologies™:
 ```
 $ cd aws-bali-nebula
 $ ./scripts/create-websites
@@ -33,8 +42,9 @@ Done.
 ```
 
 ### Pushing Content to the Crater Dog Technologies™ Websites
-Now use the _AWS Console_ to copy the ID for the newly created _CloudFront_ distribution.  Pass that ID into
-the script that pushes out the content as follows:
+Now use the _AWS Console_ to copy the ID for the newly created _CloudFront_
+distribution.  Pass that ID into the script that pushes out the content as
+follows:
 ```
 $ cd aws-bali-nebula
 $ ./scripts/push-content <ID>
@@ -84,8 +94,9 @@ Invalidating the CloudFront cache...
 ```
 
 ### Updating the Crater Dog Technologies™ Websites
-When the configuration of one or more websites changes or a new website has been added to the _AWS CloudFormation_
-template, the corresponding stack needs to be updated as follows:
+When the configuration of one or more websites changes or a new website has
+been added to the _AWS CloudFormation_ template, the corresponding stack needs
+to be updated as follows:
 ```
 $ cd aws-bali-nebula
 $ ./scripts/update-websites
