@@ -24,11 +24,11 @@ The following AWS resources must already exist prior to setting up the websites:
 
 ### Pushing the Lambda Service Packages to AWS
 The Bali Nebula™ services are implemented as AWS Lambda packages. They are
-defined in the `go-bali-nebula-services` project and must be pushed to the
+defined in the `go-bali-nebula-service` project and must be pushed to the
 `craterdog-aws-us-east-1` bucket as follows:
 ```
-$ git clone https://github.com/craterdog-bali/go-bali-nebula-services.git
-Cloning into 'go-bali-nebula-services'...
+$ git clone https://github.com/craterdog-bali/go-bali-nebula-service.git
+Cloning into 'go-bali-nebula-service'...
 remote: Enumerating objects: 203, done.
 remote: Counting objects: 100% (203/203), done.
 remote: Compressing objects: 100% (114/114), done.
@@ -36,7 +36,7 @@ remote: Total 2821 (delta 113), reused 146 (delta 62), pack-reused 2618
 Receiving objects: 100% (2821/2821), 1.44 MiB | 2.93 MiB/s, done.
 Resolving deltas: 100% (1967/1967), done.
 
-$ cd go-bali-nebula-services
+$ cd go-bali-nebula-service
 
 $ npm install
 > node-gyp rebuild
