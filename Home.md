@@ -6,15 +6,24 @@ you are interested in this project or have suggestions on how to improve it feel
 free to contact us at [craterdog@gmail.com](mailto:craterdog@gmail.com)._
 
 ### Welcome
-This project deploys a secure, robust cloud-based operating system as a
-platform for next generation, fraud-proof applications and services. The major
-components that make up the platform are integrated within the _Amazon Web
-Services_ (AWS) cloud using the following high-level architecture.
+This project is used to manage the assets that are deployed in the _Amazon Web
+Services_ (AWS) cloud, including the [https://craterdog.com](https://craterdog.com)
+website and the _Bali Nebula™_. The Bali Nebula™ is a secure, robust, high-level
+cloud-based operating system that acts as a platform for next generation,
+fraud-proof applications and services. The major components that make up the
+platform are integrated into AWS using the following high-level architecture.
 
 ![Architecture](docs/images/Architecture.jpg)
 
 The diagram shows how a Bali Nebula™ client application or service uses the
 Nebula API to interact with the Bali Nebula™ service running in the AWS cloud.
+
+_Note: The craterdog.com website and the deployed Bali Nebula™ assets are owned
+by Crater Dog Technologies™. As such, the scripts and AWS templates in this
+project can really only be used for the craterdog AWS account. But the code is
+open source so it may be cloned and modified to fit other project needs.
+Feedback to [craterdog@gmail.com](mailto:craterdog@gmail.com) from anyone
+attempting this would be greatly appreciated._
 
 ### Nebula API
 The Nebula API is a language specific binding to the API used to access the
@@ -38,13 +47,16 @@ via a secure, short range bluetooth protocol.
 All document notarization is handled by a Digital Notary component that
 implements the Notary Interface and uses an HSM via a Crypto Interface for all
 private-public key generation and all cryptographic operations using the public
-and private keys.
+and private keys. A notarized document contains a notary seal which is a digital
+signature of the rest of the document. The notary seal is generated using the
+private notary key and cannot be forged. The notary seal can then be verified by
+any one using the corresponding public notary certifcate.
 
 #### Remote Repository
 All draft documents and notarized documents are stored in a document repository
 residing in the Bali Nebula™. The client application or service uses a Remote
 Repository component that implements the Storage Interface to interact with the
-document repository provided by the Nebula Service.
+actual document repository provided by the Nebula Service.
 
 #### Type Compiler
 And finally, documents may contain component types defined using Bali Document
@@ -71,9 +83,42 @@ programming language. In the future, there may be additional language bindings
 for the Nebula API and its associated modules.
 
 #### Digital Notary with SSM
+Since the Nebula Service is running in a physically secure, controlled
+environment, the cryptographic processing can be done by a _software security
+module_ (SSM) instead of an HSM. The Digital Notary functionality itself is
+the same as for the Nebula API.
 
 #### S3 Repository
+The actual location of the stored documents is in AWS S3 Buckets residing in the
+Amazon cloud. The S3 Repository component plugs into the Nebula Service behind
+the same Storage Interface used by the Nebula API. It then interacts with the
+AWS S3 Buckets via the standard AWS API. Draft documents can be saved, updated
+and deleted from the S3 Repository. Notarized documents are versioned and once
+saved cannot be modified or deleted. The provide an irrefutable audit trail of
+all activites occurring in the Bali Nebula™.
 
 #### Type Compiler
+The Type Compiler component that is plugged into the Nebula Service is the same
+compiler used by the Nebula API. It is used to verify a compiled type document
+before that document is stored in the document repository. The compiler
+translates the procedures defined in a type document into the corresponding
+machine instructions which are then assembled into bytecodes. Both the
+compiled machine instructions and the assembled bytecodes are included in the
+compiled type document.
 
 #### Virtual Machine
+The machine instructions and associated bytecodes within a type document can be
+executed by an instance of the Bali Virtual Machine running as a component
+plugged into the Nebula Service via a well defined Machine Interface. Since the
+virtual machine is running in a physically secure, controlled environment, the
+results of the processing can be trusted as correct.
+
+### In Summary
+The Bali Nebula™ provides a much higher level operating system running in the
+Amazon AWS cloud. This allows people and organizations to capture information
+and run procedures in a secure, fraud-proof way by defining notarized documents
+using Bali Document Notation™ and executing the procedures defined in those
+documents in a highly scalable, highly secure fashion in the Amazon AWS cloud.
+
+To dive in deeper on the parts of the project that interest you most, click on
+links listed in the side bar in the upper right corner [↗️](Home) of this page.
