@@ -6,32 +6,74 @@ you are interested in this project or have suggestions on how to improve it feel
 free to contact us at [craterdog@gmail.com](mailto:craterdog@gmail.com)._
 
 ### Welcome
-This project puts in place a secure, robust cloud-based operating system that
-creates a platform for next generation applications and services. The major
-packages that make up the platform are integrated using the following high-level
-architecture.
+This project deploys a secure, robust cloud-based operating system as a
+platform for next generation, fraud-proof applications and services. The major
+components that make up the platform are integrated within the _Amazon Web
+Services_ (AWS) cloud using the following high-level architecture.
 
 ![Architecture](docs/images/Architecture.jpg)
 
-Client applications and services use the
-[Bali Nebula Service APIs](https://github.com/craterdog-bali/go-bali-nebula-services/wiki)
-to interact with the Bali Nebula™ residing in the cloud.  These APIs wraps a
-local instance of the
-[Bali Digital Notary™](https://github.com/craterdog-bali/go-bali-digital-notary/wiki)
-which uses a local _hardware security module_
-([HSM](https://github.com/craterdog-bali/go-bali-hsm-proxy/wiki)) that manages
-the private notary key in tamper-proof hardware.  Each request from the local
-application or service to the Bali Nebula™ is digitally notarized using the
-local [Bali Digital Notary™](https://github.com/craterdog-bali/go-bali-digital-notary/wiki).
-The request is then sent to an AWS Lambda function that implements the
-[Bali Nebula Service™](https://github.com/craterdog-bali/go-bali-nebula-services/wiki)
-in the cloud.  The services uses their own local
-[Bali Digital Notary™](https://github.com/craterdog-bali/go-bali-digital-notary/wiki)
-to validate the notary seal on the request prior to handling the request.  The
-request may access the
-[Bali Document Repository™](https://github.com/craterdog-bali/go-bali-document-repository/wiki)
-or [Bali Virtual Machine™](https://github.com/craterdog-bali/go-bali-virtual-machine/wiki)
-or both during the request handling.  In addition, the handling of the request
-may generate new messages to other notarized documents which get placed in a
-message bag for processing.
+The diagram shows how a Bali Nebula™ client application or service uses the
+Nebula API to interact with the Bali Nebula™ service running in the AWS cloud.
 
+### Nebula API
+The Nebula API is a language specific binding to the API used to access the
+Bali Nebula™ service. Currently, the only language binding available is the
+_Go_ language from Google. The Nebula API delegates the tasks of document
+notarization, document storage, and type code compilation to the following
+three different modules that plug into the API via well defined interfaces.
+
+#### Digital Notary with HSM
+A client application cannot in general be trusted since we do not have physical
+control over the security of the client hardware. Mobile phones and laptops are
+easily attacked and contain applications and programs downloaded from
+_who-knows-where_.
+
+To address this limitation, a cryptographic processing should be delegated to a
+separate _hardware security module_ (HSM) that does not share any memory or
+processing capabilities with the client hardware. Ideally, the HSM is a separate
+device that is worn by the person using the client device and communicated with
+via a secure, short range bluetooth protocol.
+
+All document notarization is handled by a Digital Notary component that
+implements the Notary Interface and uses an HSM via a Crypto Interface for all
+private-public key generation and all cryptographic operations using the public
+and private keys.
+
+#### Remote Repository
+All draft documents and notarized documents are stored in a document repository
+residing in the Bali Nebula™. The client application or service uses a Remote
+Repository component that implements the Storage Interface to interact with the
+document repository provided by the Nebula Service.
+
+#### Type Compiler
+And finally, documents may contain component types defined using Bali Document
+Notation™ (BDN). These component types can be compiled using the Type Compiler
+that implements the Compiler Interface. The client side compilation capability
+is for convenience only since any processing done on the client hardware
+cannot be trusted. All type documents will need to be recompiled by the same
+Type Compiler residing in the Nebula Service before being stored in its
+document repository.
+
+### Nebula Service
+The Nebula Service is implemented as an AWS Lambda Function residing behind an
+AWS API Gateway Handler. This turns it into a secure, scalable web service
+managed by the Amazon AWS cloud. The AWS Lambda Function is also implemented
+using the _Go_ language from Google. The Nebula Service delegates the tasks of
+document notarization, document storage, type code compilation, and virtual
+processing to the following four different modules that plug into the service
+via the same well defined interfaces used by the Nebula API.
+
+Note that since the Nebula API and the Nebula Service are separated by an HTTPS
+web service interface, and communicate by sending notarized documents encoded
+using Bali Document Notation™ (BDN), each can be implemented in a different
+programming language. In the future, there may be additional language bindings
+for the Nebula API and its associated modules.
+
+#### Digital Notary with SSM
+
+#### S3 Repository
+
+#### Type Compiler
+
+#### Virtual Machine
