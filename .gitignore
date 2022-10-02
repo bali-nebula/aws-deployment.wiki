@@ -1,3 +1,5 @@
-# Random Files and Directories
-.*.swp
-.DS_Store
+# Swap files for vi(m)
+*.swp
+
+# Mac finder files
+*.DS_Store
