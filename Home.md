@@ -13,7 +13,7 @@ cloud-based operating system that acts as a platform for next generation,
 fraud-proof applications and services. The major components that make up the
 platform are integrated into AWS using the following high-level architecture.
 
-![Architecture](docs/images/Architecture.jpg)
+![Architecture](https://raw.githubusercontent.com/wiki/bali-nebula/aws-deployment/docs/images/Architecture.jpg)
 
 The diagram shows how a Bali Nebula™ client application or service uses the
 Nebula API to interact with the Bali Nebula™ service running in the AWS cloud.
