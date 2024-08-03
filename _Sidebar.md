@@ -2,3 +2,4 @@
  * [S3 Buckets](S3-Buckets)
  * [Craterdog Website](Craterdog-Website)
  * [Nebula Service](Nebula-Service)
+ * [Virtual Machine Overview Video](https://drive.google.com/file/d/1SwW2oLMAi1XHDnh_kSickqyxAB86RbUF/view?usp=sharing)
